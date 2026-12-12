@@ -36,3 +36,16 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Advent Arcade product plan
+
+- Product: holiday mini-game night, 10-20 adults, ~90 min, laptop+HDMI host screen, phones as controllers.
+- Source of truth: `FEATURES.md` (ideas/priority/status), `specs/00-decisions.md` (locked/open decisions), `specs/` (build-ready specs).
+- Priority: `P0` playable end-to-end. `P1` polish/resilience. `P2` nice-to-have.
+- Build gate: no P0 implementation until the feature spec has goal, flow, data model, edge cases, and acceptance criteria.
+- UX: TV/laptop host view = spectacle, big type, distance-readable. Phone view = fast input, big tap targets, low typing.
+- Network: Cloudflare-hosted target; flaky hotspot/data possible. Reconnect/resume is P0 (WebSocket + state snapshot).
+- Session: 4-char A-Z code (no ambiguous chars). QR in lobby only; code always visible on phone top bar.
+- Identity: name + team (max 5) + unique role per team + selfie circle avatar. Fallback avatar allowed when camera fails. Session-only; delete on session end.
+- Host: anyone can create a room. Creator browser holds host capability; joined players never gain host controls.
+- Games: 5 default games (3 digital, 2 real-life). Digital = auto score. Real-life = host manual score now, NFC later.
